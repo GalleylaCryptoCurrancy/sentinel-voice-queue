@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentinel Voice Queue — say the bug, watch the fix queue reorder</title>
+<meta name="description" content="Report a vulnerability by voice. AssemblyAI transcribes it, a deterministic Sentinel engine scores it 0–100, and the Convex live queue reorders for every visitor instantly.">
+<meta property="og:title" content="Sentinel Voice Queue — say the bug">
+<meta property="og:description" content="Voice vulnerability reports, transcribed by AssemblyAI, scored 0–100 deterministically, reordering a Convex live fix queue.">
+<meta property="og:type" content="website">  <script type="module" crossorigin src="./assets/index-CZMPzNFM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bdo53EOQ.css">
+</head>
+<body>
+<header>
+  <div class="logo">🛡️ SENTINEL <span>VOICE QUEUE</span></div>
+  <div class="live-dot" id="conn">● connecting…</div>
+</header>
+<main>
+  <section class="hero">
+    <div class="pitch">
+      <h1>Say the bug.<br><em>Watch the fix queue reorder.</em></h1>
+      <p class="sub">Press record and report a vulnerability out loud. <b>AssemblyAI</b>
+      transcribes it, a deterministic Sentinel engine scores it <b>0–100</b> across
+      12 vulnerability classes with an SLA, duplicates are flagged automatically —
+      and the report lands in a <b>Convex live queue</b> every visitor sees move
+      in real time. No signup. Judgment in code, not vibes.</p>
+
+      <div class="recorder">
+        <button id="record" aria-label="Record a vulnerability report">
+          <span class="orb"></span><span id="recordLabel">● RECORD REPORT</span>
+        </button>
+        <div class="wave" id="wave" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="rec-status" id="recStatus">Mic stays in your browser until you stop — then audio uploads to Convex storage for transcription.</div>
+      </div>
+
+      <div class="examples">
+        <h3>No mic? One click still plays — listen, then queue it:</h3>
+        <div id="exampleList"></div>
+      </div>
+
+      <form id="textForm">
+        <label for="textInput">…or type the report (same scoring engine):</label>
+        <textarea id="textInput" rows="3" maxlength="2000" required placeholder="e.g. Unauthenticated SSRF in production — the image importer fetches internal service URLs, metadata endpoint reachable, proof of concept attached…"></textarea>
+        <button id="textGo" type="submit">QUEUE THIS REPORT →</button>
+      </form>
+      <p class="err" id="err"></p>
+      <p class="honest">Honest label: voice transcription runs on AssemblyAI. If the demo
+      API key isn't configured in Convex env yet, voice reports are parked in the queue as
+      “awaiting AssemblyAI key” — never faked. Examples and text always work.</p>
+    </div>
+
+    <section class="queue-wrap">
+      <h2>Live fix queue <small>— highest risk first, updates for everyone instantly (Convex)</small></h2>
+      <div class="stats" id="stats"></div>
+      <div id="queue" class="queue"><p class="empty">Connecting to the live queue…</p></div>
+    </section>
+  </section>
+  <footer>Built for BUILD BREAK Week 3 with <b>Convex</b> (realtime queue, storage, actions)
+  + <b>AssemblyAI</b> (speech-to-text). Score = fixed-weight signals over the transcript:
+  vulnerability class, exposure, exploitation, PoC, impact. Same transcript in → same score
+  out (unit-tested). A triage aid, not a substitute for human review.</footer>
+</main>
+</body></html>
