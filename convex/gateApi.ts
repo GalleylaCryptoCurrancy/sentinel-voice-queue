@@ -57,7 +57,7 @@ export const analyze = action({
     let text = "", source = "direct";
     const key = process.env.FIRECRAWL_API_KEY;
     if (key) {
-      const res = await fetch("https://api.firecrawl.dev/v1/scrape", {
+      const res = await fetch("https://api.firecrawl.dev/v2/scrape", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
         body: JSON.stringify({ url, formats: ["markdown"], onlyMainContent: true }),
