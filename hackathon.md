@@ -33,3 +33,4 @@ ordered by arrival, not risk. Sentinel Voice Queue makes the queue order
 itself the product: speak, and the most dangerous bug floats to the top for
 everyone watching, with the reasoning printed on the card. Deterministic on
 purpose — a triage score you can unit-test and argue with.
+- Dec 25: hardening pass — OG/meta tags, short-report guard + 2000-char cap on the text path, README/hackathon log refreshed. Queue/examples unchanged and re-verified.

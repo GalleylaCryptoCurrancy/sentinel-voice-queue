@@ -90,6 +90,7 @@ document.querySelectorAll("[data-queue]").forEach(b => b.onclick = async () => {
 document.getElementById("textForm").onsubmit = async ev => {
   ev.preventDefault();
   const text = document.getElementById("textInput").value.trim();
+  if (text.length < 12) { flash("Say a bit more — what bug, where, and who can reach it?", true); return; }
   const go = document.getElementById("textGo");
   go.disabled = true; go.textContent = "SCORING…";
   try {

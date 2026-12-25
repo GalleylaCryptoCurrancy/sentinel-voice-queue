@@ -3,6 +3,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sentinel Voice Queue — say the bug, watch the fix queue reorder</title>
 <meta name="description" content="Report a vulnerability by voice. AssemblyAI transcribes it, a deterministic Sentinel engine scores it 0–100, and the Convex live queue reorders for every visitor instantly.">
+<meta property="og:title" content="Sentinel Voice Queue — say the bug">
+<meta property="og:description" content="Voice vulnerability reports, transcribed by AssemblyAI, scored 0–100 deterministically, reordering a Convex live fix queue.">
+<meta property="og:type" content="website">
 <link rel="stylesheet" href="/src/style.css"></head>
 <body>
 <header>
@@ -36,7 +39,7 @@
 
       <form id="textForm">
         <label for="textInput">…or type the report (same scoring engine):</label>
-        <textarea id="textInput" rows="3" placeholder="e.g. Unauthenticated SSRF in production — the image importer fetches internal service URLs, metadata endpoint reachable, proof of concept attached…"></textarea>
+        <textarea id="textInput" rows="3" maxlength="2000" required placeholder="e.g. Unauthenticated SSRF in production — the image importer fetches internal service URLs, metadata endpoint reachable, proof of concept attached…"></textarea>
         <button id="textGo" type="submit">QUEUE THIS REPORT →</button>
       </form>
       <p class="err" id="err"></p>

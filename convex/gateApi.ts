@@ -47,6 +47,11 @@ export const vote = mutation({
 export const analyze = action({
   args: { url: v.string() },
   handler: async (ctx, { url }): Promise<{ cached: boolean }> => {
+    let parsed: URL;
+    try { parsed = new URL(url); } catch { throw new Error("That is not a valid URL."); }
+    if (!["http:", "https:"].includes(parsed.protocol) ||
+        /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|\[?::1)/.test(parsed.hostname))
+      throw new Error("Only public http(s) program pages can be gated.");
     const cached = await ctx.runQuery(api.gateApi.byUrl, { url });
     if (cached) return { cached: true };
     let text = "", source = "direct";
